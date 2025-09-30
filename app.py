@@ -8,7 +8,7 @@ import requests
 app = Flask(__name__)
 CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True)
 
-API_KEY = os.getenv("SCREENSHOT_API_KEY")  # ta clé API
+API_KEY = "NZYVGWR-9764NBF-HTEGWX0-B1FMVDW"  # ta clé API
 
 @app.route("/api/ping", methods=["GET"])
 def ping():
@@ -30,8 +30,8 @@ def create_wave_session():
     if not checkout_url:
         return {"error": "Erreur avec Wave"}, 500
 
-    # Appel à l’API de screenshot
-    api_url = f"https://shot.screenshotapi.net/screenshot"
+    # Appel à ScreenshotAPI.net pour capturer la page
+    api_url = "https://shot.screenshotapi.net/screenshot"
     params = {
         "token": API_KEY,
         "url": checkout_url,
@@ -45,7 +45,7 @@ def create_wave_session():
     if response.status_code != 200:
         return {"error": "Impossible de générer la capture"}, 500
 
-    # Retourner l’image
+    # Retourner l’image au client Flutter
     return send_file(
         io.BytesIO(response.content),
         mimetype="image/png",
