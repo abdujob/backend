@@ -10,9 +10,6 @@ CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True)
 def ping():
     return jsonify({"message": "pong"}), 200
 
-@app.route("/api/ping/test", methods=["GET"])
-def ping():
-    return jsonify({"message": "test"}), 200
 
 @app.route('/api/create-wave-session', methods=['POST'])
 def create_wave_session_route():
